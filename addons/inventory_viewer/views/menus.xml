@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Inventory Viewer" sequence="90"/>
+    <menuitem id="menu_inventories" name="Inventories" parent="menu_root" action="inventory_action" sequence="10"/>
+    <menuitem id="menu_import" name="Import" parent="menu_root" action="import_wizard_action" sequence="20"/>
+</odoo>

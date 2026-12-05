@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="import_wizard_view_form" model="ir.ui.view">
+        <field name="name">inventory.viewer.import.wizard.form</field>
+        <field name="model">inventory.viewer.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import inventory">
+                <group>
+                    <field name="base_url" placeholder="https://www.example.com"/>
+                    <field name="api_token" password="True" placeholder="Token from the settings tab of the inventory"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Import inventory</field>
+        <field name="res_model">inventory.viewer.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

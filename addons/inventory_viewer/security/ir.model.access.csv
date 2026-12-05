@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventory_user,inventory.viewer.inventory user,model_inventory_viewer_inventory,base.group_user,1,0,0,0
+access_inventory_field_user,inventory.viewer.field user,model_inventory_viewer_field,base.group_user,1,0,0,0
+access_inventory_admin,inventory.viewer.inventory admin,model_inventory_viewer_inventory,base.group_system,1,0,0,1
+access_inventory_field_admin,inventory.viewer.field admin,model_inventory_viewer_field,base.group_system,1,0,0,1
+access_import_wizard_user,inventory.viewer.import.wizard user,model_inventory_viewer_import_wizard,base.group_user,1,1,1,1
