@@ -5,19 +5,7 @@ An Odoo 18 module that imports an inventory from the inventory application
 the fields with their types and aggregated values (average, minimum, maximum,
 most popular values).
 
-## Run locally
-
-    docker compose up -d
-
-Open http://localhost:8069, create a database, then Apps > search for
-"Inventory Viewer" > Activate. If it is not in the list, turn on developer mode
-(Settings > Developer Tools) and use Apps > Update Apps List.
-
-After changing the module code:
-
-    docker compose restart odoo
-
-and upgrade the module in Apps (or start Odoo with `-u inventory_viewer`).
+Live instance: https://odoo.mfakhriddin.uz
 
 ## Use
 
@@ -35,3 +23,53 @@ The default application address is the system parameter `inventory_viewer.base_u
     Authorization: Bearer <token>
 
 The token selects the inventory, so one token gives access to one inventory only.
+Odoo users have read access; records are written only by the import.
+
+## Structure
+
+    addons/inventory_viewer/
+      models/inventory.py          imported inventory and the import itself
+      models/inventory_field.py    a field with its aggregated values
+      wizard/import_wizard.py      the Import dialog
+      views/                       list, form, menu
+      security/ir.model.access.csv access rights
+      data/config.xml              default application address
+    deploy/                        start script for hosting
+    Dockerfile                     image for hosting
+    docker-compose.yml             local development
+
+## Run locally
+
+    docker compose up -d
+
+Open http://localhost:8069, create a database, then Apps > search for
+"Inventory Viewer" > Activate. If it is not in the list, turn on developer mode
+(Settings > Developer Tools) and use Apps > Update Apps List.
+
+After changing the module code:
+
+    docker compose restart odoo
+
+and upgrade the module in Apps.
+
+## Deploy to Render
+
+The `Dockerfile` differs from the local setup in three ways: the web server
+listens on `$PORT`, attachments are stored in the database (the free plan has no
+persistent disk) and the database manager is off.
+
+1. Create a Render Postgres database in the same workspace and region as the web service.
+2. New > Web Service > this repository, Language: Docker.
+3. Environment variables:
+
+   | Name | Value |
+   |---|---|
+   | `DB_HOST` | internal hostname of the database |
+   | `DB_USER`, `DB_PASSWORD` | its user and password |
+   | `DB_NAME` | its database name |
+   | `ODOO_ADMIN_PASSWORD` | password for the `admin` user |
+
+4. Deploy. The first start creates the database structure and installs the module
+   (a few minutes). Log in as `admin` with `ODOO_ADMIN_PASSWORD`.
+
+To upgrade the module after a code change, set `ODOO_UPDATE=1` for one deploy.
