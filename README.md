@@ -7,6 +7,9 @@ most popular values).
 
 Live instance: https://odoo.mfakhriddin.uz
 
+The instance runs on a free plan and sleeps when idle, so the first request can
+take about a minute. A demo account is available on request.
+
 ## Use
 
 1. In the inventory application open an inventory > Settings > Generate API token.
@@ -17,6 +20,9 @@ Live instance: https://odoo.mfakhriddin.uz
 
 The default application address is the system parameter `inventory_viewer.base_url`.
 
+A regular Odoo user can view the imported data and run the import. Only an
+administrator can delete imported inventories or see the stored token.
+
 ## How it talks to the application
 
     GET <address>/api/v1/inventory
@@ -24,6 +30,9 @@ The default application address is the system parameter `inventory_viewer.base_u
 
 The token selects the inventory, so one token gives access to one inventory only.
 Odoo users have read access; records are written only by the import.
+
+The API is part of the inventory application:
+https://github.com/FaxriddinMaxmadiyorov/inventory_app
 
 ## Structure
 
@@ -51,6 +60,8 @@ After changing the module code:
     docker compose restart odoo
 
 and upgrade the module in Apps.
+
+The database password in `docker-compose.yml` is for a local machine only.
 
 ## Deploy to Render
 
